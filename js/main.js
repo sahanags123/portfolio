@@ -64,13 +64,16 @@ if (!reduceMotion) {
   });
 }
 
-// Contact form: no backend on this static site, so "Send" opens a pre-filled email
-// via mailto rather than faking a submission that goes nowhere.
+// Contact form: no backend on this static site, so submissions go straight to
+// Web3Forms, which relays them to sahanags.2010@gmail.com. This actually
+// delivers the email regardless of whether the visitor has a local mail
+// client configured, unlike a mailto: link.
 const form = document.getElementById('contact-form');
 if (form) {
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const status = document.getElementById('form-status');
+    const submitButton = form.querySelector('button[type="submit"]');
     const requiredFields = form.querySelectorAll('[required]');
     let valid = true;
     requiredFields.forEach((field) => {
@@ -84,12 +87,37 @@ if (form) {
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     const message = form.message.value.trim();
-    const subject = `Portfolio contact from ${name}`;
-    const body = `${message}\n\n---\n${name}\n${email}`;
-    const mailto = `mailto:sahanags.2010@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    status.textContent = 'Opening your email app to send this. If nothing opens, email sahanags.2010@gmail.com directly.';
-    status.style.color = 'var(--sage-light)';
+
+    submitButton.disabled = true;
+    status.textContent = 'Sending...';
+    status.style.color = '';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: form.access_key.value,
+          botcheck: form.botcheck.checked,
+          name,
+          email,
+          message,
+          subject: `Portfolio contact from ${name}`,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Submission failed');
+      }
+      status.textContent = "Thanks, I'll get back to you within two business days.";
+      status.style.color = '#90aaf0';
+      form.reset();
+    } catch (err) {
+      status.textContent = 'Something went wrong. Please email sahanags.2010@gmail.com directly.';
+      status.style.color = '#c98a6b';
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
 
