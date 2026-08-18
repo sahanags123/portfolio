@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Habit Tracker, Case Study, Sahana G S</title>
+<meta name="description" content="AI-native product case study: an AI-powered habit tracking app with a personalized coach and weekly retrospectives, built and shipped by Sahana G S using Claude Code." />
+<meta property="og:title" content="AI Habit Tracker, Case Study, Sahana G S" />
+<meta property="og:description" content="An AI-powered habit tracking app with a personalized coach and weekly retrospectives, built and shipped solo using Claude Code." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0a'/%3E%3Ctext x='50' y='69' font-family='Arial, sans-serif' font-size='56' font-weight='700' fill='%232f5fd1' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/tailwind.css" />
+</head>
+<body class="bg-ink text-paper font-sans">
+
+<div class="grain" aria-hidden="true"></div>
+<div id="nav-sentinel" class="absolute top-0 h-px w-full"></div>
+
+<!-- NAV -->
+<nav id="nav" class="flex items-center">
+  <div class="max-w-container mx-auto w-full px-6 md:px-10 flex items-center justify-between">
+    <a href="../index.html" class="font-display font-bold text-lg tracking-tight">Sahana G S</a>
+
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="../index.html" class="nav-link text-sm">&larr; Portfolio</a>
+      <a href="#problem" class="nav-link text-sm">Problem</a>
+      <a href="#ai-coach" class="nav-link text-sm">AI Coach</a>
+      <a href="#architecture" class="nav-link text-sm">Architecture</a>
+      <a href="#learnings" class="nav-link text-sm">Learnings</a>
+    </div>
+
+    <div class="hidden lg:block">
+      <a href="../index.html#contact" class="btn btn-primary">
+        Get in Touch
+        <span class="btn-icon">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden">
+      <div id="burger" class="burger"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="flex flex-col items-center justify-center gap-8">
+  <a href="../index.html" class="font-display text-4xl">Portfolio</a>
+  <a href="#problem" class="font-display text-4xl">Problem</a>
+  <a href="#ai-coach" class="font-display text-4xl">AI Coach</a>
+  <a href="#architecture" class="font-display text-4xl">Architecture</a>
+  <a href="#learnings" class="font-display text-4xl">Learnings</a>
+</div>
+
+<!-- HERO -->
+<header class="relative min-h-[100dvh] flex items-center pt-24 pb-16 px-6 md:px-10 overflow-hidden">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="max-w-container mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <div class="lg:col-span-7">
+      <p class="reveal in-view text-muted text-sm md:text-base">Product Case Study &middot; 01 of 02</p>
+      <h1 class="reveal in-view reveal-1 font-display font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] mt-4 max-w-[16ch]">
+        AI Habit Tracker
+      </h1>
+      <p class="reveal in-view reveal-2 mt-6 text-muted text-base md:text-lg leading-relaxed max-w-[58ch]">
+        An AI-powered habit tracking mobile app designed around a simple behavioral loop, create a habit, complete it, receive immediate feedback, track progress, and return consistently, with personalized AI coaching and weekly and monthly retrospectives layered on top of the core experience.
+      </p>
+
+      <div class="reveal in-view reveal-3 mt-8 flex flex-wrap gap-2">
+        <span class="tag">Behavioral product design</span>
+        <span class="tag">Expo / React Native</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">Anthropic Claude</span>
+        <span class="tag">Built in ~2 weeks</span>
+      </div>
+
+      <div class="reveal in-view reveal-4 mt-9 flex flex-wrap items-center gap-4">
+        <a href="https://drive.google.com/file/d/1KxMOy2p_wrv8_5Dxv5lpHQ__sTo7S5FN/view?usp=drive_link" target="_blank" rel="noopener" data-magnetic class="btn btn-primary">
+          Watch app demo
+          <span class="btn-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a href="https://drive.google.com/file/d/12s2ihRA9VicksNwMXZvopBX4uceMFbjf/view?usp=drive_link" target="_blank" rel="noopener" data-magnetic class="btn btn-ghost">Watch AI coach demo</a>
+      </div>
+    </div>
+
+    <div class="reveal in-view reveal-2 lg:col-span-5 flex justify-center">
+      <img src="../assets/case-studies/habit-tracker/01-habits-home.jpg" alt="AI Habit Tracker home screen showing today's habits, streaks, and a water intake challenge" class="w-[240px] md:w-[280px] rounded-[2rem] border border-white/10 shadow-2xl" loading="eager" width="640" height="1387" />
+    </div>
+  </div>
+</header>
+
+<main class="px-6 md:px-10">
+  <div class="max-w-prose mx-auto">
+
+    <!-- SUMMARY / HYPOTHESIS -->
+    <section class="reveal py-10 md:py-14">
+      <blockquote class="border-l-2 border-accent-light pl-6 md:pl-8 text-xl md:text-2xl font-display font-medium leading-snug">
+        If habit tracking is simple, progress is visible, and feedback is personalized to the user's behavior, users may have stronger motivation to maintain their habits.
+      </blockquote>
+      <p class="mt-4 text-sm text-muted">Core product hypothesis</p>
+    </section>
+
+    <!-- 1. PROBLEM -->
+    <section id="problem" class="reveal role-card mt-4">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Problem</h2>
+      <p class="text-muted leading-relaxed">
+        Existing habit trackers make it easy to create and track habits, but I identified several opportunities to improve the experience through time-bound tracking, personalization, and reduced product complexity. Users who start multiple habits often struggle with consistency and knowing whether their effort is translating into meaningful progress. Existing apps I analyzed provided general motivational messaging rather than coaching based on the user's actual behavior.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        I also identified a gap for users who want to track a specific set of habits for a defined period, such as marathon preparation, Ironman training, exam preparation, or 30-day challenges.
+      </p>
+    </section>
+
+    <!-- 2. TARGET USER -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Target User</h2>
+
+      <figure class="float-none sm:float-right sm:ml-8 mb-6 w-full sm:w-[180px]">
+        <img src="../assets/personal/sahana-marathon-finisher.jpg" alt="Sahana after finishing a 10K run, holding her finisher medal" class="w-full sm:w-[180px] rounded-2xl border border-white/10 object-cover aspect-[4/5]" loading="lazy" />
+        <figcaption class="mt-2 text-xs text-muted leading-relaxed">The persona isn't hypothetical. I run and lift, and designed this around my own habit-building routine.</figcaption>
+      </figure>
+
+      <p class="font-display font-medium mb-3">A motivated but inconsistent individual who starts multiple habits and wants measurable progress.</p>
+      <ul class="mt-2">
+        <li>25-year-old ambitious professional</li>
+        <li>Has multiple interests such as strength training, running and building a business</li>
+        <li>Starts several habits simultaneously</li>
+        <li>Wants visible streaks and progress</li>
+        <li>Values reminders and accountability</li>
+        <li>Wants personalized guidance when consistency drops</li>
+      </ul>
+      <p class="font-display font-medium mt-8 mb-3">Core jobs-to-be-done</p>
+      <ul class="mt-2">
+        <li>Help me remember and track the habits I've committed to.</li>
+        <li>Show me whether I'm actually being consistent.</li>
+        <li>Help me understand where I'm doing well and where I'm slipping.</li>
+        <li>Give me enough motivation to keep going without making the experience overwhelming.</li>
+      </ul>
+    </section>
+
+    <!-- 3. RESEARCH -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Research and Competitive Analysis</h2>
+      <p class="text-muted leading-relaxed">
+        I conducted lightweight competitive analysis through App Store research rather than formal user interviews. Apps analyzed included Habit Tracker, Onrise, and HabitKit.
+      </p>
+      <p class="font-display font-medium mt-6 mb-3">Key gaps identified</p>
+      <ul class="mt-2">
+        <li>Limited support for time-bound habit goals and challenges</li>
+        <li>Generic rather than personalized motivational messaging</li>
+        <li>Additional product features that could increase complexity without supporting the core habit loop</li>
+        <li>Opportunities to reduce friction in habit creation and tracking</li>
+      </ul>
+    </section>
+
+    <!-- 4. STRATEGY -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Product Strategy</h2>
+      <p class="text-muted leading-relaxed">
+        I designed the product around a simple framework: Primary Core Loop, then Core Function, then Supporting Features, then Retention Hook. The core principle was to make the primary behavior extremely easy, then add only features that strengthen that behavior.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        I also introduced a 5 to 7 screen surface-area constraint to prevent feature creep. The goal was that a first-time user should be able to understand the product without needing a manual or tutorial.
+      </p>
+    </section>
+
+    <!-- 5. MVP -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">MVP</h2>
+      <p class="font-display font-medium mb-3">Core function: add and track habits day-to-day</p>
+      <p class="text-muted leading-relaxed mb-3">The user can:</p>
+      <ul class="mt-2">
+        <li>Create a habit</li>
+        <li>See it on the home screen</li>
+        <li>Mark it complete</li>
+        <li>Receive immediate feedback</li>
+        <li>See the completion reflected in their progress</li>
+      </ul>
+      <p class="font-display font-medium mt-8 mb-3">Progress tracking</p>
+      <p class="text-muted leading-relaxed">The user can visualize habit consistency, streaks, weekly performance, monthly performance, and historical completion. I eventually changed the progress experience to a calendar-based view because I found the initial progress representation less intuitive.</p>
+    </section>
+
+    <!-- SCREENSHOT GALLERY 1 -->
+    <figure class="reveal mt-10 -mx-6 md:mx-0">
+      <div class="flex gap-4 overflow-x-auto px-6 md:px-0 pb-2 snap-x snap-mandatory">
+        <img src="../assets/case-studies/habit-tracker/01-habits-home.jpg" alt="Habits home screen with today's list, streaks, and challenge banner" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+        <img src="../assets/case-studies/habit-tracker/02-sign-in.jpg" alt="Sign in screen for the habit tracker" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+        <img src="../assets/case-studies/habit-tracker/03-stats.jpg" alt="Stats screen with consistency chart and per-habit streaks" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+        <img src="../assets/case-studies/habit-tracker/04-drink-water-detail.jpg" alt="Drink Water habit detail screen with daily target and calendar" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+      </div>
+      <figcaption class="mt-3 text-sm text-muted">Home, sign in, stats, and single-habit detail with a calendar-based progress view.</figcaption>
+    </figure>
+
+    <!-- 6. CHALLENGES -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Challenges</h2>
+      <p class="text-muted leading-relaxed">
+        I introduced Challenges to support habits that matter for a specific goal or event. Example: a Marathon Preparation Challenge, where the user could group running, stretching, workout, diet, and water consumption into a single challenge.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        The product insight was that not every habit needs to have equal priority all the time. Challenges allow users to temporarily focus on the behaviors most relevant to a specific outcome.
+      </p>
+    </section>
+
+    <!-- 7. TRADE-OFFS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Product Trade-offs</h2>
+      <p class="text-muted leading-relaxed mb-8">One of the strongest PM aspects of the project was deliberately deciding what not to build.</p>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Social / activity feed</p>
+          <p class="text-sm text-muted leading-relaxed">Not included in MVP. Doesn't directly support the core habit-completion loop, and adds significant surface area. Could be considered later as a social or accountability feature.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Focus timer</p>
+          <p class="text-sm text-muted leading-relaxed">Not included. Not relevant to every habit, some habits happen in short bursts throughout the day, and users may already have preferred music or timer apps.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Journaling</p>
+          <p class="text-sm text-muted leading-relaxed">Not included. Not every habit requires journaling, and journaling behavior varies significantly in length and frequency. A separate journaling product may serve the use case better.</p>
+        </div>
+      </div>
+
+      <blockquote class="border-l-2 border-accent-light pl-6 md:pl-8 mt-8 text-lg font-display font-medium leading-snug">
+        I didn't add features simply because competitors had them. I evaluated whether each feature strengthened the core user loop.
+      </blockquote>
+    </section>
+
+    <!-- 8. REWARD LOOP -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Behavioral Reward Loop</h2>
+      <p class="text-muted leading-relaxed">When a user completes a habit, the app provides multi-sensory feedback: a visual celebration, a chime sound, and a phone vibration. The intent was to create an immediate feedback loop rather than treating completion as simply changing a checkbox.</p>
+      <p class="mt-6 font-display text-lg tracking-tight text-paper">Action &rarr; Completion &rarr; Sensory feedback &rarr; Progress visibility</p>
+    </section>
+
+    <!-- 9. AI FEATURE 1: COACH -->
+    <section id="ai-coach" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Feature 1: AI Habit Coach</h2>
+      <p class="text-muted leading-relaxed"><span class="font-display text-paper font-medium">Product problem.</span> Static motivational messages are generic and don't account for what the user is actually doing.</p>
+      <p class="mt-4 text-muted leading-relaxed"><span class="font-display text-paper font-medium">Solution.</span> I introduced an AI Habit Coach that analyzes the user's logged habits and generates a personalized coaching message.</p>
+
+      <p class="font-display font-medium mt-8 mb-3">AI context</p>
+      <p class="text-muted leading-relaxed mb-2">The model receives relevant habit information such as:</p>
+      <ul class="mt-2">
+        <li>User's habits</li>
+        <li>Habit completion history</li>
+        <li>Current streaks</li>
+        <li>Relevant recent activity</li>
+      </ul>
+      <p class="mt-4 text-sm text-muted">Authentication information such as the user's password is not passed to the model.</p>
+
+      <p class="font-display font-medium mt-8 mb-3">Trigger</p>
+      <p class="text-muted leading-relaxed">The Coach generates a message on a fresh user session, provided sufficient data is available.</p>
+
+      <p class="font-display font-medium mt-8 mb-3">Output philosophy</p>
+      <p class="text-muted leading-relaxed mb-2">The Coach is instructed to:</p>
+      <ul class="mt-2">
+        <li>Identify what is going well</li>
+        <li>Acknowledge progress</li>
+        <li>Identify where the user could improve</li>
+        <li>Provide a practical next step</li>
+        <li>Maintain a gentle, supportive coaching tone</li>
+      </ul>
+
+      <div class="mt-8 grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="text-xs uppercase tracking-wide text-muted mb-2">Generic</p>
+          <p class="text-paper">"You've got this! Keep going!"</p>
+        </div>
+        <div class="skill-card border-accent-light">
+          <p class="text-xs uppercase tracking-wide text-muted mb-2">Personalized</p>
+          <p class="text-paper">"You've completed Writing 5/7 days this week. You're building a strong pattern, try protecting the same time slot tomorrow to keep the streak going."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOT GALLERY 2: COACH -->
+    <figure class="reveal mt-10 -mx-6 md:mx-0">
+      <div class="flex gap-4 overflow-x-auto px-6 md:px-0 pb-2 snap-x snap-mandatory">
+        <img src="../assets/case-studies/habit-tracker/07-coach-insight.jpg" alt="AI Coach insight banner: Small streaks, real progress, with a personalized weekly summary" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+        <img src="../assets/case-studies/habit-tracker/03-stats.jpg" alt="Stats screen the Coach reasons over: consistency percentage and per-habit streaks" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+      </div>
+      <figcaption class="mt-3 text-sm text-muted">The Coach's insight banner, generated from the user's actual completion history and current streaks.</figcaption>
+    </figure>
+
+    <!-- 10. AI FEATURE 2: RETROSPECTIVE -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Feature 2: Weekly / Monthly Retrospective</h2>
+      <p class="text-muted leading-relaxed"><span class="font-display text-paper font-medium">Problem.</span> Charts and streaks tell users what happened, but don't necessarily interpret the pattern.</p>
+      <p class="mt-4 text-muted leading-relaxed"><span class="font-display text-paper font-medium">Solution.</span> I introduced AI-generated weekly and monthly retrospectives.</p>
+
+      <p class="text-muted leading-relaxed mt-6 mb-2">The AI analyzes logged habits, completion patterns, streaks, areas of consistency, and areas requiring improvement. It then generates what went well, where consistency dropped, potential areas of improvement, and practical suggestions for the next period.</p>
+
+      <div class="skill-card mt-8">
+        <p class="font-display font-medium mb-2">Example</p>
+        <p class="text-sm text-muted mb-3">Input: Coding, 3-day streak &middot; Water, 4-day streak &middot; Workout, 1-day streak</p>
+        <p class="text-paper text-sm leading-relaxed">Potential insight: the user is maintaining stronger consistency with coding and hydration, while workouts are less consistent and may need additional attention.</p>
+      </div>
+
+      <p class="mt-8 font-display font-medium mb-2">Why AI instead of a dashboard?</p>
+      <p class="text-muted leading-relaxed">The dashboard provides data. The AI provides an interpretation layer over the data.</p>
+    </section>
+
+    <!-- SCREENSHOT: REFLECTION -->
+    <figure class="reveal mt-10 flex justify-center">
+      <img src="../assets/case-studies/habit-tracker/06-reflection.jpg" alt="AI-generated monthly reflection comparing consistency across Claude Development, Drink Water, Workout, and Running habits" class="w-[240px] rounded-2xl border border-white/10" loading="lazy" />
+    </figure>
+
+    <!-- 11. AI PRODUCT DECISIONS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Product Decisions</h2>
+      <p class="font-display font-medium mb-2">Why AI?</p>
+      <p class="text-muted leading-relaxed">A rule-based system could generate "You completed 4/7 habits," but it would struggle to generate flexible, contextual coaching based on multiple behavioral signals. AI allowed me to move from data to display, to data, interpretation, and personalized guidance.</p>
+      <p class="font-display font-medium mt-8 mb-2">Why user-triggered retrospectives?</p>
+      <p class="text-muted leading-relaxed">I made retrospectives user-triggered rather than automatically generated because users may want to inspect their progress mid-week or mid-month, rather than waiting for the period to finish.</p>
+    </section>
+
+    <!-- 12. AI QUALITY & EVAL -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Quality and Evaluation Framework</h2>
+      <p class="text-muted leading-relaxed mb-6">For production, I defined a quality framework across eight dimensions, each scored 1 to 5.</p>
+      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+        <div><p class="text-paper font-medium">Personalization</p><p class="text-sm text-muted">Uses actual user data</p></div>
+        <div><p class="text-paper font-medium">Relevance</p><p class="text-sm text-muted">Addresses the user's situation</p></div>
+        <div><p class="text-paper font-medium">Actionability</p><p class="text-sm text-muted">Provides a realistic next step</p></div>
+        <div><p class="text-paper font-medium">Accuracy</p><p class="text-sm text-muted">Correctly interprets logged data</p></div>
+        <div><p class="text-paper font-medium">Consistency</p><p class="text-sm text-muted">Aligns with user goals and context</p></div>
+        <div><p class="text-paper font-medium">Tone</p><p class="text-sm text-muted">Supportive without being excessive</p></div>
+        <div><p class="text-paper font-medium">Brevity</p><p class="text-sm text-muted">Easy to consume</p></div>
+        <div><p class="text-paper font-medium">Safety</p><p class="text-sm text-muted">Avoids harmful or inappropriate advice</p></div>
+      </div>
+      <p class="font-display font-medium mt-8 mb-2">Repetitive-response detection</p>
+      <p class="text-muted leading-relaxed mb-2">I would combine:</p>
+      <ul class="mt-2">
+        <li>Repeated phrase detection</li>
+        <li>Semantic similarity against recent responses</li>
+        <li>Generic phrase detection</li>
+        <li>Checking whether responses contain meaningful user-specific context</li>
+      </ul>
+      <p class="mt-4 text-sm text-muted">Potential metric: percentage of Coach responses containing meaningful user-specific context.</p>
+    </section>
+
+    <!-- 13. AI SAFETY -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Safety</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-3">The Coach should</p>
+          <ul class="mt-0 space-y-2">
+            <li>Be supportive</li>
+            <li>Be honest about missed habits</li>
+            <li>Give practical suggestions</li>
+            <li>Use actual user data</li>
+            <li>Encourage without guilt</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-3">It should not</p>
+          <ul class="mt-0 space-y-2">
+            <li>Shame users</li>
+            <li>Insult users</li>
+            <li>Diagnose psychological or medical conditions</li>
+            <li>Assume why a user failed</li>
+            <li>Use fear or guilt</li>
+            <li>Make unsupported claims</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-6 text-muted leading-relaxed">I also identified the need for output validation and safe fallback responses before production.</p>
+    </section>
+
+    <!-- 14. AI EVAL STRATEGY -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Evaluation Strategy</h2>
+      <p class="text-muted leading-relaxed mb-6">I would use both automated evaluations and human review.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-3">Automated evaluation</p>
+          <p class="text-sm text-muted leading-relaxed">Useful for regression testing, data accuracy, repetitive responses, safety checks, large-scale monitoring, and prompt or model changes.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-3">Human evaluation</p>
+          <p class="text-sm text-muted leading-relaxed">Useful for tone, empathy, usefulness, perceived personalization, and edge cases.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-muted leading-relaxed">I would maintain an evaluation dataset and rerun it whenever changing the prompt, model, context, AI logic, or generation settings. This is essentially regression testing for the AI layer.</p>
+    </section>
+
+    <!-- 15. ARCHITECTURE -->
+    <section id="architecture" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Technical Architecture</h2>
+      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mb-8">
+        <div><p class="text-sm text-muted">Frontend</p><p class="text-paper">Expo + React Native</p></div>
+        <div><p class="text-sm text-muted">Backend</p><p class="text-paper">Supabase</p></div>
+        <div><p class="text-sm text-muted">Authentication</p><p class="text-paper">Supabase Auth</p></div>
+        <div><p class="text-sm text-muted">Database</p><p class="text-paper">Supabase / PostgreSQL</p></div>
+        <div><p class="text-sm text-muted">AI</p><p class="text-paper">Anthropic Claude</p></div>
+        <div><p class="text-sm text-muted">Development</p><p class="text-paper">Claude Code</p></div>
+      </div>
+      <p class="font-display font-medium mb-3">High-level flow</p>
+      <p class="text-muted leading-relaxed">Mobile app &rarr; Supabase authentication &rarr; Supabase database &rarr; relevant habit and context retrieval &rarr; Anthropic API &rarr; AI Coach / Retrospective &rarr; response displayed to user.</p>
+      <p class="mt-4 text-muted leading-relaxed">Supabase Row Level Security was implemented to protect user data.</p>
+      <div class="mt-8 skill-card">
+        <p class="font-display font-medium mb-2">Important production improvement</p>
+        <p class="text-muted leading-relaxed">For a production deployment, I would move AI calls to a server-side or Edge Function layer rather than exposing the Anthropic API credential in a distributed mobile client.</p>
+      </div>
+    </section>
+
+    <!-- 16. AI COST -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Cost and Performance Thinking</h2>
+      <p class="text-muted leading-relaxed">I deliberately avoided using the most expensive model available and selected Claude Sonnet as the model for the prototype. I also considered token limits, user-call limits, rate limiting, API failure, AI latency, and fallback behavior. I would avoid indefinite retries because they can increase API costs unnecessarily.</p>
+    </section>
+
+    <!-- 17. METRICS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Product Metrics</h2>
+      <div class="space-y-6">
+        <div>
+          <p class="font-display font-medium mb-1">Activation</p>
+          <p class="text-sm text-muted">Percentage of new users who create their first habit and complete it at least once within 24 hours.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Engagement</p>
+          <p class="text-sm text-muted">Percentage of active users recording at least one completion per week, percentage tracking three or more habits per week, and average habits completed per active user.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Retention</p>
+          <p class="text-sm text-muted">Percentage of users still actively tracking a habit four weeks after signup.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Core loop</p>
+          <p class="text-sm text-muted">Completed habit instances divided by scheduled habit instances.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">AI Coach</p>
+          <p class="text-sm text-muted">Percentage of Coach interactions followed by habit completion within 24 hours, helpful or not-helpful feedback, and percentage of responses containing meaningful user-specific context.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Retrospective</p>
+          <p class="text-sm text-muted">Percentage of users who make a meaningful habit adjustment after viewing a retrospective.</p>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-line pt-6">
+        <p class="text-xs uppercase tracking-wide text-muted mb-1">North Star Metric</p>
+        <p class="stat-number">Weekly Successful Habit Completions</p>
+      </div>
+      <p class="mt-6 text-sm text-muted italic">These are proposed success metrics defined for a production launch, not results from a live user base.</p>
+    </section>
+
+    <!-- 18. EXECUTION -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Execution</h2>
+      <p class="text-muted leading-relaxed mb-3">My contribution:</p>
+      <ul class="mt-2">
+        <li>Defined the initial MVP requirements myself</li>
+        <li>Designed the product framework and core loop</li>
+        <li>Defined the 5 to 7 screen surface-area constraint</li>
+        <li>Designed UX principles and iterated on generated interfaces</li>
+        <li>Wrote AI prompts and defined AI context</li>
+        <li>Made product prioritization decisions</li>
+        <li>Used Claude Code as an AI-native development partner</li>
+        <li>Designed and iterated the product through hands-on testing</li>
+        <li>Tested initially in browser and subsequently through Expo on mobile</li>
+        <li>Iterated based on observed product and AI behavior</li>
+      </ul>
+      <p class="mt-4 text-sm text-muted">Built the MVP and AI features in approximately two weeks.</p>
+    </section>
+
+    <!-- 19. CURRENT STATE -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Current State</h2>
+      <p class="font-display font-medium mb-3">Functional prototype</p>
+      <ul class="mt-2">
+        <li>Not yet publicly deployed</li>
+        <li>No external users yet</li>
+        <li>No validated retention or engagement data</li>
+        <li>Tested personally through Expo</li>
+      </ul>
+      <p class="font-display font-medium mt-8 mb-3">Next focus areas</p>
+      <ul class="mt-2">
+        <li>Analytics</li>
+        <li>Performance</li>
+        <li>Security</li>
+        <li>AI quality</li>
+        <li>Formal evaluation</li>
+        <li>Production architecture</li>
+      </ul>
+    </section>
+
+    <!-- 20. LEARNINGS -->
+    <section id="learnings" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Key Product Learnings</h2>
+      <ul class="mt-2 space-y-3">
+        <li>AI features should be designed around a specific user problem, not added simply because AI is available.</li>
+        <li>Product simplicity can be a competitive advantage.</li>
+        <li>Feature prioritization is as important as feature creation.</li>
+        <li>AI personalization requires relevant context, not simply a more sophisticated prompt.</li>
+        <li>LLM features need their own evaluation and regression-testing strategy.</li>
+        <li>AI should augment the core product rather than become a dependency.</li>
+        <li>AI-native development changes how quickly a PM can move from product concept to prototype to iteration.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- DEMOS -->
+  <section class="reveal role-card mt-16 max-w-container mx-auto">
+    <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Demo Videos</h2>
+    <div class="grid sm:grid-cols-2 gap-8">
+      <div>
+        <div
+          class="video-poster group relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-inksoft bg-cover bg-center cursor-pointer"
+          style="background-image: url('../assets/case-studies/videos/habit-app-demo-poster.jpg');"
+          data-video-src="https://drive.google.com/file/d/1KxMOy2p_wrv8_5Dxv5lpHQ__sTo7S5FN/preview"
+          data-video-title="AI Habit Tracker app walkthrough"
+          role="button"
+          tabindex="0"
+          aria-label="Play app walkthrough video"
+        >
+          <div class="absolute inset-0 bg-ink/25 group-hover:bg-ink/10 transition-colors"></div>
+          <span class="absolute inset-0 flex items-center justify-center">
+            <span class="w-14 h-14 rounded-full bg-paper/95 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2.5L13.5 8L4 13.5V2.5Z" fill="#0b0b0a"/></svg>
+            </span>
+          </span>
+        </div>
+        <p class="mt-3 text-sm text-muted">App walkthrough</p>
+      </div>
+      <div>
+        <div
+          class="video-poster group relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-inksoft bg-cover bg-center cursor-pointer"
+          style="background-image: url('../assets/case-studies/videos/habit-coach-demo-poster.jpg');"
+          data-video-src="https://drive.google.com/file/d/12s2ihRA9VicksNwMXZvopBX4uceMFbjf/preview"
+          data-video-title="AI Habit Coach demo"
+          role="button"
+          tabindex="0"
+          aria-label="Play AI Coach demo video"
+        >
+          <div class="absolute inset-0 bg-ink/25 group-hover:bg-ink/10 transition-colors"></div>
+          <span class="absolute inset-0 flex items-center justify-center">
+            <span class="w-14 h-14 rounded-full bg-paper/95 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2.5L13.5 8L4 13.5V2.5Z" fill="#0b0b0a"/></svg>
+            </span>
+          </span>
+        </div>
+        <p class="mt-3 text-sm text-muted">AI Coach in action</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- NEXT PROJECT -->
+<section class="mt-24 md:mt-32 px-6 md:px-10 py-16 md:py-24 bg-inksoft border-t border-white/10">
+  <div class="max-w-container mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div>
+      <p class="text-sm text-muted">Next case study</p>
+      <h2 class="font-display font-bold text-3xl md:text-4xl tracking-tight mt-2">AI Calorie Tracker</h2>
+    </div>
+    <a href="ai-calorie-tracker.html" data-magnetic class="btn btn-primary">
+      View case study
+      <span class="btn-icon">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="px-6 md:px-10 py-10">
+  <div class="max-w-container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <a href="../index.html" class="font-display font-bold">Sahana G S</a>
+    <div class="flex items-center gap-8 text-sm text-muted">
+      <a href="../index.html#contact" class="hover:text-paper transition-colors">Contact</a>
+      <a href="https://www.linkedin.com/in/sahana-gs-1a043616a/" target="_blank" rel="noopener" class="hover:text-paper transition-colors">LinkedIn</a>
+    </div>
+    <p class="text-sm text-muted">&copy; <span id="year"></span> Sahana G S.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Calorie Tracker, Case Study, Sahana G S</title>
+<meta name="description" content="AI-native product case study: a photo-first nutrition tracking app that reduces the friction of manual calorie logging, built and shipped by Sahana G S using Claude Code." />
+<meta property="og:title" content="AI Calorie Tracker, Case Study, Sahana G S" />
+<meta property="og:description" content="A photo-first nutrition tracking app that reduces the friction of manual calorie logging, built and shipped solo using Claude Code." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0a'/%3E%3Ctext x='50' y='69' font-family='Arial, sans-serif' font-size='56' font-weight='700' fill='%232f5fd1' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/tailwind.css" />
+</head>
+<body class="bg-ink text-paper font-sans">
+
+<div class="grain" aria-hidden="true"></div>
+<div id="nav-sentinel" class="absolute top-0 h-px w-full"></div>
+
+<!-- NAV -->
+<nav id="nav" class="flex items-center">
+  <div class="max-w-container mx-auto w-full px-6 md:px-10 flex items-center justify-between">
+    <a href="../index.html" class="font-display font-bold text-lg tracking-tight">Sahana G S</a>
+
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="../index.html" class="nav-link text-sm">&larr; Portfolio</a>
+      <a href="#problem" class="nav-link text-sm">Problem</a>
+      <a href="#human-in-loop" class="nav-link text-sm">Human-in-the-Loop</a>
+      <a href="#uncertainty" class="nav-link text-sm">Uncertainty</a>
+      <a href="#learnings" class="nav-link text-sm">Learnings</a>
+    </div>
+
+    <div class="hidden lg:block">
+      <a href="../index.html#contact" class="btn btn-primary">
+        Get in Touch
+        <span class="btn-icon">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden">
+      <div id="burger" class="burger"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="flex flex-col items-center justify-center gap-8">
+  <a href="../index.html" class="font-display text-4xl">Portfolio</a>
+  <a href="#problem" class="font-display text-4xl">Problem</a>
+  <a href="#human-in-loop" class="font-display text-4xl">Human-in-the-Loop</a>
+  <a href="#uncertainty" class="font-display text-4xl">Uncertainty</a>
+  <a href="#learnings" class="font-display text-4xl">Learnings</a>
+</div>
+
+<!-- HERO -->
+<header class="relative min-h-[100dvh] flex items-center pt-24 pb-16 px-6 md:px-10 overflow-hidden">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="max-w-container mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <div class="lg:col-span-7">
+      <p class="reveal in-view text-muted text-sm md:text-base">Product Case Study &middot; 02 of 02</p>
+      <h1 class="reveal in-view reveal-1 font-display font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] mt-4 max-w-[18ch]">
+        AI Calorie Tracker
+      </h1>
+      <p class="reveal in-view reveal-2 mt-6 text-muted text-base md:text-lg leading-relaxed max-w-[58ch]">
+        An AI-powered nutrition tracking mobile app that uses photo-first food logging to reduce the friction of manual calorie tracking for fitness-conscious users focused on muscle gain and body composition.
+      </p>
+
+      <div class="reveal in-view reveal-3 mt-8 flex flex-wrap gap-2">
+        <span class="tag">Multimodal AI product design</span>
+        <span class="tag">Expo / React Native</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">Anthropic Claude</span>
+      </div>
+
+      <div class="reveal in-view reveal-4 mt-9 flex flex-wrap items-center gap-4">
+        <a href="https://drive.google.com/file/d/1qXQzeDcYbxlx3flpcRuOna94GsYBMAX4/view?usp=drive_link" target="_blank" rel="noopener" data-magnetic class="btn btn-primary">
+          Watch app demo
+          <span class="btn-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal in-view reveal-2 lg:col-span-5 flex justify-center">
+      <img src="../assets/case-studies/calorie-tracker/01-home.jpg" alt="CalTracker home screen showing 520 of 2580 calories eaten and today's macro rings" class="w-[240px] md:w-[280px] rounded-[2rem] border border-white/10 shadow-2xl" loading="eager" width="640" height="1387" />
+    </div>
+  </div>
+</header>
+
+<main class="px-6 md:px-10">
+  <div class="max-w-prose mx-auto">
+
+    <!-- HYPOTHESIS -->
+    <section class="reveal py-10 md:py-14">
+      <blockquote class="border-l-2 border-accent-light pl-6 md:pl-8 text-xl md:text-2xl font-display font-medium leading-snug">
+        If food logging becomes significantly faster through photo-based AI estimation, users may be more likely to track consistently.
+      </blockquote>
+      <p class="mt-4 text-sm text-muted">Product hypothesis</p>
+    </section>
+
+    <!-- 1. PROBLEM -->
+    <section id="problem" class="reveal role-card mt-4">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Problem</h2>
+      <p class="text-muted leading-relaxed">
+        Calorie tracking is valuable, but the act of tracking food is tedious enough that users stop doing it consistently. Traditional calorie tracking often requires: search, identify food, select serving, enter quantity, repeat. For mixed meals, this can become especially cumbersome.
+      </p>
+    </section>
+
+    <!-- 2. TARGET USER -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Target User</h2>
+      <p class="font-display font-medium mb-3">Fitness-conscious gym-goers who want to gain muscle or improve body composition but struggle with the effort required to consistently log their food.</p>
+      <ul class="mt-2">
+        <li>Understand basic nutrition</li>
+        <li>Care about calories and macros</li>
+        <li>Have a specific body-composition goal</li>
+        <li>Already recognize the importance of nutrition</li>
+        <li>May have tried traditional calorie tracking</li>
+        <li>Find manual logging tedious</li>
+        <li>Want a quick daily view of whether they're aligned with their target</li>
+      </ul>
+    </section>
+
+    <!-- 3. COMPETITIVE ANALYSIS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Competitive Analysis</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">MyFitnessPal</p>
+          <p class="text-sm text-muted leading-relaxed mb-3"><span class="text-paper">Strengths:</span> large food database, strong calorie and macro tracking, mature nutrition ecosystem, detailed tracking capabilities.</p>
+          <p class="text-sm text-muted leading-relaxed">Rather than competing on database depth, I wanted to compete on speed and simplicity of food logging. I deliberately would not replicate the huge food database, the large social ecosystem, or every possible nutrition feature.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">HealthifyMe</p>
+          <p class="text-sm text-muted leading-relaxed mb-3"><span class="text-paper">Strengths:</span> strong Indian food context, nutrition tracking, broader health and fitness ecosystem.</p>
+          <p class="text-sm text-muted leading-relaxed">The opportunity wasn't necessarily better food knowledge. It was reducing the effort required to communicate what the user ate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRODUCT THESIS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Product Thesis</h2>
+      <p class="text-muted leading-relaxed mb-6">The product is intentionally focused on food tracking, rather than becoming a broader health super-app.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="text-xs uppercase tracking-wide text-muted mb-2">Instead of</p>
+          <p class="text-paper">Eat &rarr; remember &rarr; search &rarr; enter &rarr; repeat</p>
+        </div>
+        <div class="skill-card border-accent-light">
+          <p class="text-xs uppercase tracking-wide text-muted mb-2">The experience becomes</p>
+          <p class="text-paper">Eat &rarr; take a photo &rarr; AI analyzes &rarr; confirm &rarr; move on</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CORE FUNCTION -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Core Function</h2>
+      <p class="font-display font-medium mb-3">Photo-based food logging</p>
+      <p class="text-muted leading-relaxed mb-3">The user can:</p>
+      <ul class="mt-2">
+        <li>Take or select a photo of their meal</li>
+        <li>Submit it for AI analysis</li>
+        <li>Receive an estimated nutritional breakdown</li>
+        <li>Review the result</li>
+        <li>Edit if required</li>
+        <li>Confirm the meal</li>
+        <li>Add it to their daily nutrition log</li>
+      </ul>
+      <p class="mt-6 font-display text-lg tracking-tight text-paper">Eat &rarr; Capture &rarr; AI estimate &rarr; Confirm / Edit &rarr; Track progress &rarr; Repeat</p>
+    </section>
+
+    <!-- 6. NUTRITION TRACKING -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Nutrition Tracking</h2>
+      <p class="text-muted leading-relaxed">The app tracks the user's intake against their target for calories, protein, carbohydrates, and fats. The user's primary goal can be aligned toward weight loss, muscle or weight gain, staying fit, or general nutrition tracking. The primary product focus is muscle gain and body composition.</p>
+    </section>
+
+    <!-- SCREENSHOT GALLERY: EDIT MEAL -->
+    <figure class="reveal mt-10 flex justify-center">
+      <img src="../assets/case-studies/calorie-tracker/02-edit-meal.jpg" alt="Edit Meal screen for Banana Pudding Milkshakes showing calories, protein, carbs, and fat, each editable" class="w-[240px] rounded-2xl border border-white/10" loading="lazy" />
+    </figure>
+
+    <!-- 7. PROGRESS EXPERIENCE -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Progress Experience</h2>
+      <p class="text-muted leading-relaxed">The Progress section allows users to understand their consistency with nutrition tracking. The user can also log weight, track historical weight, view previous nutrition logs, and add missed food logs to previous days.</p>
+      <p class="mt-4 text-muted leading-relaxed">That last capability addresses a practical behavioral problem: missing a log shouldn't force the user to lose the accuracy of their historical record.</p>
+    </section>
+
+    <!-- SCREENSHOT GALLERY -->
+    <figure class="reveal mt-10 -mx-6 md:mx-0">
+      <div class="flex gap-4 overflow-x-auto px-6 md:px-0 pb-2 snap-x snap-mandatory">
+        <img src="../assets/case-studies/calorie-tracker/03-progress.jpg" alt="Progress screen showing weight, streak, and a weight progress chart toward goal" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+        <img src="../assets/case-studies/calorie-tracker/04-progress-calendar.jpg" alt="Progress calendar with logged days marked and daily nutrition totals" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+        <img src="../assets/case-studies/calorie-tracker/05-settings.jpg" alt="Settings screen with daily calorie, protein, carb, and fat goals" class="snap-start shrink-0 w-[210px] rounded-2xl border border-white/10" loading="lazy" />
+      </div>
+      <figcaption class="mt-3 text-sm text-muted">Weight progress, a calendar view of past logs, and daily macro goals in Settings.</figcaption>
+    </figure>
+
+    <!-- 8. AI PRODUCT DESIGN -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Product Design</h2>
+      <p class="text-muted leading-relaxed">The central AI product challenge is: how can AI turn an unstructured food image into useful structured nutrition data? The AI is used to interpret the image and generate estimated food items, calories, protein, carbohydrates, and fats.</p>
+      <p class="mt-4 text-muted leading-relaxed">The important design principle is that the AI provides an estimate, rather than pretending to know an exact nutritional value from an image.</p>
+    </section>
+
+    <!-- 9. HUMAN IN THE LOOP -->
+    <section id="human-in-loop" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Human-in-the-Loop</h2>
+      <p class="text-muted leading-relaxed">I would design the flow around AI estimation, then user verification, then final logging. This is important because the AI may not know exact portion size, amount of oil used, ingredients, or how much of the meal was actually consumed.</p>
+      <div class="skill-card mt-8">
+        <p class="font-display font-medium mb-2">Example</p>
+        <p class="text-sm text-muted mb-1">AI estimates 150g paneer.</p>
+        <p class="text-paper text-sm">The user can correct it: "Actually, I ate approximately 100g."</p>
+      </div>
+      <p class="mt-6 text-muted leading-relaxed">This gives the user the speed advantage of AI without removing user control.</p>
+    </section>
+
+    <!-- 10. AI UNCERTAINTY -->
+    <section id="uncertainty" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Uncertainty</h2>
+      <p class="text-muted leading-relaxed">Food recognition is inherently uncertain. A photo may identify "rice and paneer curry," but cannot necessarily determine exact weight, cooking method, oil quantity, ingredient proportions, or the amount actually consumed.</p>
+      <p class="mt-4 text-muted leading-relaxed">Therefore, I would position the AI output as estimated nutritional information, rather than exact nutritional measurement.</p>
+
+      <p class="font-display font-medium mt-8 mb-3">For production, I would explore confidence-based experiences</p>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">High confidence</p>
+          <p class="text-sm text-muted">Automatically suggest the result.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Medium confidence</p>
+          <p class="text-sm text-muted">Show the estimate and ask the user to confirm.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Low confidence</p>
+          <p class="text-sm text-muted">Ask the user to identify or correct the food.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. MIXED MEALS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Mixed Meals</h2>
+      <p class="text-muted leading-relaxed">Mixed meals represent a particularly challenging AI case. Biryani, for example, may contain rice, vegetables or meat, oil, spices, and other ingredients. The image doesn't provide complete information.</p>
+      <p class="mt-4 text-muted leading-relaxed">My product approach would therefore prioritize a useful estimate plus quick correction, rather than attempting to create a false sense of precision. This creates an important product trade-off: accuracy versus user effort. If I ask too many questions for every meal, I recreate the same friction that the product was designed to remove.</p>
+    </section>
+
+    <!-- 12. AI SAFETY -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">AI Safety</h2>
+      <p class="text-muted leading-relaxed mb-6">Because nutrition information can influence eating behavior, the AI should not make medical or extreme dietary claims.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-3">AI should</p>
+          <ul class="mt-0 space-y-2">
+            <li>Communicate that estimates are approximate</li>
+            <li>Allow corrections</li>
+            <li>Be transparent about uncertainty</li>
+            <li>Provide neutral nutrition information</li>
+            <li>Support sustainable behavior</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-3">AI should not</p>
+          <ul class="mt-0 space-y-2">
+            <li>Diagnose medical conditions</li>
+            <li>Recommend extreme calorie restriction</li>
+            <li>Encourage skipping meals</li>
+            <li>Shame users</li>
+            <li>Make unsupported medical claims</li>
+            <li>Present image-based estimates as exact measurements</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. TRADE-OFFS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Product Trade-offs</h2>
+      <p class="text-muted leading-relaxed mb-4">I intentionally kept the product focused on food tracking rather than building a complete health ecosystem. Features deliberately not prioritized for the initial product could include:</p>
+      <ul class="mt-2">
+        <li>Workout tracking</li>
+        <li>Sleep tracking</li>
+        <li>Water tracking</li>
+        <li>Social or community features</li>
+        <li>Extensive meal planning</li>
+        <li>Large coaching ecosystem</li>
+        <li>Comprehensive fitness programs</li>
+      </ul>
+      <blockquote class="border-l-2 border-accent-light pl-6 md:pl-8 mt-8 text-lg font-display font-medium leading-snug">
+        Make one core behavior exceptionally easy rather than building a large number of loosely connected features.
+      </blockquote>
+    </section>
+
+    <!-- 14. METRICS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Product Metrics</h2>
+      <div class="space-y-6">
+        <div>
+          <p class="font-display font-medium mb-1">Activation</p>
+          <p class="text-sm text-muted">Percentage of new users who successfully log their first meal using photo-based tracking within 24 hours.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Engagement</p>
+          <p class="text-sm text-muted">Average meals logged per active user per day, percentage of active users logging one or more meals per day, percentage logging two or more meals per day, and weekly nutrition-tracking days per user.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Core loop</p>
+          <p class="text-sm text-muted">Percentage of meals that progress from photo, to AI estimate, to confirmed log.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">AI quality</p>
+          <p class="text-sm text-muted">Food identification accuracy, percentage of meals requiring correction, average corrections per meal, AI estimate acceptance rate, and user helpfulness rating.</p>
+        </div>
+        <div>
+          <p class="font-display font-medium mb-1">Retention</p>
+          <p class="text-sm text-muted">Percentage of users still logging meals four weeks after signup.</p>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-line pt-6">
+        <p class="text-xs uppercase tracking-wide text-muted mb-1">North Star Metric</p>
+        <p class="stat-number">Weekly Successful Meal Logs</p>
+      </div>
+      <p class="mt-6 text-sm text-muted italic">These are proposed success metrics defined for a production launch, not results from a live user base. This directly measures whether the product is helping users consistently perform the core behavior.</p>
+    </section>
+
+    <!-- 15. TESTING & ITERATION -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Testing and Iteration</h2>
+      <p class="text-muted leading-relaxed">I tested the product during development rather than waiting until the end. Initially tested through the browser, then subsequently through Expo on a physical phone. I iterated on the AI prompts based on observed outputs, tested whether the AI outputs were understandable and useful, and evaluated whether the photo-first flow actually reduced the amount of manual interaction required. I identified AI accuracy and portion estimation as important areas requiring more formal testing before production.</p>
+
+      <p class="font-display font-medium mt-8 mb-3">Future AI evaluation</p>
+      <p class="text-muted leading-relaxed mb-2">I would create a fixed evaluation dataset covering:</p>
+      <ul class="mt-2">
+        <li>Simple foods</li>
+        <li>Mixed meals</li>
+        <li>Indian foods</li>
+        <li>Different portion sizes</li>
+        <li>Visually ambiguous foods</li>
+        <li>Poor-quality images</li>
+        <li>Incorrect user assumptions</li>
+        <li>Missing information</li>
+      </ul>
+      <p class="mt-4 text-muted leading-relaxed">Then rerun the dataset whenever changing the model, prompt, context, AI logic, or image-processing approach.</p>
+    </section>
+
+    <!-- 16. EXECUTION -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Execution and My Contribution</h2>
+      <p class="text-muted leading-relaxed mb-3">I defined the product problem, defined the target persona, conducted competitor analysis, developed the photo-first product thesis, defined the MVP, prioritized the core food-logging experience, defined the user journey, designed the AI interaction, defined the human-in-the-loop approach, designed the AI prompts, iterated on UX, tested the product across browser and mobile, used Claude Code as an AI-native development partner, and made product trade-offs around scope, effort, and accuracy.</p>
+      <p class="text-muted leading-relaxed">Claude Code handled significant implementation work, including much of the database and API implementation, while I provided the product direction, requirements, UX decisions, AI behavior, prompts, and iterative feedback.</p>
+    </section>
+
+    <!-- 17. CURRENT STATE -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Current State</h2>
+      <p class="font-display font-medium mb-3">Functional prototype, pre-launch</p>
+      <ul class="mt-2">
+        <li>Built using Expo and React Native</li>
+        <li>Supabase backend and authentication</li>
+        <li>AI-powered food analysis</li>
+        <li>Not yet publicly deployed</li>
+        <li>No external-user validation yet</li>
+        <li>No production traction metrics yet</li>
+      </ul>
+      <p class="font-display font-medium mt-8 mb-3">The next phase would focus on</p>
+      <ul class="mt-2">
+        <li>Real-user validation</li>
+        <li>AI accuracy evaluation</li>
+        <li>Analytics</li>
+        <li>Security</li>
+        <li>Performance</li>
+        <li>AI failure handling</li>
+        <li>Nutrition safety</li>
+        <li>Production architecture</li>
+      </ul>
+    </section>
+
+    <!-- 18. LEARNINGS -->
+    <section id="learnings" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Key Product Learnings</h2>
+      <ul class="mt-2 space-y-3">
+        <li>The best AI products don't necessarily add more features, they remove friction from an existing behavior.</li>
+        <li>Multimodal AI introduces a different product challenge from standard software: uncertainty must become part of the UX.</li>
+        <li>Human-in-the-loop design can provide a better balance between AI automation and user control.</li>
+        <li>AI accuracy shouldn't be evaluated independently of user effort.</li>
+        <li>A product can be differentiated by optimizing one high-friction interaction rather than trying to compete feature-for-feature with mature platforms.</li>
+        <li>AI should be treated as an uncertain system that needs evaluation, not as a deterministic API.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- DEMO -->
+  <section class="reveal role-card mt-16 max-w-container mx-auto">
+    <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Demo Video</h2>
+    <div class="max-w-3xl">
+      <div
+        class="video-poster group relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-inksoft bg-cover bg-center cursor-pointer"
+        style="background-image: url('../assets/case-studies/videos/cal-app-demo-poster.jpg');"
+        data-video-src="https://drive.google.com/file/d/1qXQzeDcYbxlx3flpcRuOna94GsYBMAX4/preview"
+        data-video-title="AI Calorie Tracker app walkthrough"
+        role="button"
+        tabindex="0"
+        aria-label="Play app walkthrough video"
+      >
+        <div class="absolute inset-0 bg-ink/25 group-hover:bg-ink/10 transition-colors"></div>
+        <span class="absolute inset-0 flex items-center justify-center">
+          <span class="w-14 h-14 rounded-full bg-paper/95 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2.5L13.5 8L4 13.5V2.5Z" fill="#0b0b0a"/></svg>
+          </span>
+        </span>
+      </div>
+      <p class="mt-3 text-sm text-muted">App walkthrough: photo capture through confirmed log.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- NEXT PROJECT -->
+<section class="mt-24 md:mt-32 px-6 md:px-10 py-16 md:py-24 bg-inksoft border-t border-white/10">
+  <div class="max-w-container mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div>
+      <p class="text-sm text-muted">Previous case study</p>
+      <h2 class="font-display font-bold text-3xl md:text-4xl tracking-tight mt-2">AI Habit Tracker</h2>
+    </div>
+    <a href="ai-habit-tracker.html" data-magnetic class="btn btn-primary">
+      View case study
+      <span class="btn-icon">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="px-6 md:px-10 py-10">
+  <div class="max-w-container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <a href="../index.html" class="font-display font-bold">Sahana G S</a>
+    <div class="flex items-center gap-8 text-sm text-muted">
+      <a href="../index.html#contact" class="hover:text-paper transition-colors">Contact</a>
+      <a href="https://www.linkedin.com/in/sahana-gs-1a043616a/" target="_blank" rel="noopener" class="hover:text-paper transition-colors">LinkedIn</a>
+    </div>
+    <p class="text-sm text-muted">&copy; <span id="year"></span> Sahana G S.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

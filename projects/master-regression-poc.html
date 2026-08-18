@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Master Regression POC, Case Study, Sahana G S</title>
+<meta name="description" content="Enterprise product case study: a ServiceNow-based Master Regression POC independently architected by Sahana G S to replace Excel-driven regression management at Deloitte's QAP platform." />
+<meta property="og:title" content="Master Regression POC, Case Study, Sahana G S" />
+<meta property="og:description" content="A ServiceNow-based Master Regression POC independently architected to replace Excel-driven regression management, from solution architecture through stakeholder validation and roadmap." />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0b0a'/%3E%3Ctext x='50' y='69' font-family='Arial, sans-serif' font-size='56' font-weight='700' fill='%232f5fd1' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/tailwind.css" />
+</head>
+<body class="bg-ink text-paper font-sans">
+
+<div class="grain" aria-hidden="true"></div>
+<div id="nav-sentinel" class="absolute top-0 h-px w-full"></div>
+
+<!-- NAV -->
+<nav id="nav" class="flex items-center">
+  <div class="max-w-container mx-auto w-full px-6 md:px-10 flex items-center justify-between">
+    <a href="../index.html" class="font-display font-bold text-lg tracking-tight">Sahana G S</a>
+
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="../index.html" class="nav-link text-sm">&larr; Portfolio</a>
+      <a href="#problem" class="nav-link text-sm">Problem</a>
+      <a href="#architecture" class="nav-link text-sm">Architecture</a>
+      <a href="#validation" class="nav-link text-sm">Validation</a>
+      <a href="#roadmap" class="nav-link text-sm">Roadmap</a>
+    </div>
+
+    <div class="hidden lg:block">
+      <a href="../index.html#contact" class="btn btn-primary">
+        Get in Touch
+        <span class="btn-icon">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden">
+      <div id="burger" class="burger"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="flex flex-col items-center justify-center gap-8">
+  <a href="../index.html" class="font-display text-4xl">Portfolio</a>
+  <a href="#problem" class="font-display text-4xl">Problem</a>
+  <a href="#architecture" class="font-display text-4xl">Architecture</a>
+  <a href="#validation" class="font-display text-4xl">Validation</a>
+  <a href="#roadmap" class="font-display text-4xl">Roadmap</a>
+</div>
+
+<!-- HERO -->
+<header class="relative min-h-[70vh] flex items-center pt-32 pb-16 px-6 md:px-10 overflow-hidden">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="max-w-container mx-auto w-full">
+    <p class="reveal in-view text-muted text-sm md:text-base">Enterprise Product Case Study &middot; Deloitte, QAP</p>
+    <h1 class="reveal in-view reveal-1 font-display font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] mt-4 max-w-[20ch]">
+      Master Regression POC
+    </h1>
+    <p class="reveal in-view reveal-2 mt-6 text-muted text-base md:text-lg leading-relaxed max-w-[62ch]">
+      A ServiceNow-based master regression system I independently conceived and architected to replace Excel-driven regression management of 2,500+ test cases, centralizing test case maintenance, execution tracking, defect traceability, and release-readiness reporting for a platform supporting audit quality management across 63 evaluating firms.
+    </p>
+
+    <div class="reveal in-view reveal-3 mt-8 flex flex-wrap gap-2">
+      <span class="tag">Solution architecture</span>
+      <span class="tag">Stakeholder alignment</span>
+      <span class="tag">ServiceNow</span>
+      <span class="tag">Enterprise QA</span>
+      <span class="tag">Proof of concept</span>
+    </div>
+
+    <p class="reveal in-view reveal-4 mt-8 text-sm text-muted max-w-[62ch] italic">
+      This was a real client engagement at Deloitte. It's described here at the process and architecture level, without client-identifying or proprietary specifics.
+    </p>
+  </div>
+</header>
+
+<main class="px-6 md:px-10">
+  <div class="max-w-prose mx-auto">
+
+    <!-- SUMMARY -->
+    <section class="reveal py-10 md:py-14">
+      <blockquote class="border-l-2 border-accent-light pl-6 md:pl-8 text-xl md:text-2xl font-display font-medium leading-snug">
+        Regression coverage for a platform supporting 63 evaluating firms was living in Excel. If it can't be traced, versioned, or reported on, it isn't really managed.
+      </blockquote>
+      <p class="mt-4 text-sm text-muted">Starting premise</p>
+    </section>
+
+    <!-- 1. CONTEXT -->
+    <section class="reveal role-card mt-4">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Context</h2>
+      <p class="text-muted leading-relaxed">
+        QAP is a custom ServiceNow platform supporting audit quality management across 63 evaluating firms. Regression coverage for the platform, 2,500+ test cases that protect it release over release, was tracked in Excel: spreadsheets per module, manually updated execution status, no shared taxonomy, and no system of record connecting a test case to the defect it caught or the release it validated.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        I took the lead and initiative, identifying it as a structural risk to release quality as the platform grew, and proposed replacing it with a POC built on the same system the platform already ran on.
+      </p>
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-line pt-8">
+        <div>
+          <p class="stat-number">2,500+</p>
+          <p class="mt-2 text-sm text-muted">Test cases in scope</p>
+        </div>
+        <div>
+          <p class="stat-number">63</p>
+          <p class="mt-2 text-sm text-muted">Evaluating firms supported</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section id="problem" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Problem</h2>
+      <p class="text-muted leading-relaxed mb-6">Excel-driven regression management created compounding risk as the platform and its test suite grew.</p>
+      <ul class="mt-2">
+        <li>No control over edits, test cases in Excel could be changed by anyone at any time with no change history, so traceability was easily lost</li>
+        <li>No version lifecycle, so it was unclear whether a test case reflected the current release or a stale one</li>
+        <li>No defect traceability between a test case and the issue it caught or was blocked by</li>
+        <li>No release-readiness view: planned versus executed, pass/fail, and outstanding coverage lived in whoever's spreadsheet was most recently updated</li>
+      </ul>
+    </section>
+
+    <!-- 3. APPROACH -->
+    <section id="architecture" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Solution Architecture</h2>
+      <p class="text-muted leading-relaxed mb-8">
+        I designed the end-to-end solution and operating process for a centralized ServiceNow repository, covering both the data model and the workflows around it.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Test case taxonomy &amp; standardized fields</p>
+          <p class="text-sm text-muted leading-relaxed">A consistent structure across modules so a test case means the same thing regardless of who owns it.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Version lifecycle</p>
+          <p class="text-sm text-muted leading-relaxed">Explicit states so a test case's currency against the live release is never ambiguous.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Automation-status tracking</p>
+          <p class="text-sm text-muted leading-relaxed">Automated and manual coverage tracked as a first-class field, including automated-to-manual transitions.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Migration workflow</p>
+          <p class="text-sm text-muted leading-relaxed">A path for moving existing Excel-based suites into the repository without losing execution history.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Approval controls</p>
+          <p class="text-sm text-muted leading-relaxed">Governance around who can create, modify, or retire a test case, and when.</p>
+        </div>
+        <div class="skill-card">
+          <p class="font-display font-medium mb-2">Regression planning &amp; linked defects</p>
+          <p class="text-sm text-muted leading-relaxed">Test cycles that link planned versus executed tests directly to the defects they surface.</p>
+        </div>
+      </div>
+      <p class="mt-4 font-display font-medium mb-3">Repository maintenance</p>
+        <p class="text-muted leading-relaxed">
+        Ownership rules for keeping the repository accurate over time, rather than letting it decay the way the Excel trackers had, so the system stays trustworthy as the platform's release cadence continues.
+      </p>
+    </section>
+
+    <!-- 4. STAKEHOLDER COLLABORATION -->
+    <section id="validation" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Stakeholder Collaboration</h2>
+      <p class="text-muted leading-relaxed mb-6">
+        I worked directly with developers and fellow QA team members to pressure-test the design before committing to it, assessing technical feasibility and refining requirements against how the team actually worked day to day.
+      </p>
+      <p class="font-display font-medium mb-3">Workflows validated jointly</p>
+      <ul class="mt-2">
+        <li>Manual and bulk test-result uploads</li>
+        <li>Test execution status management</li>
+        <li>Automated-to-manual coverage transitions</li>
+        <li>Linked defect management against test cases</li>
+      </ul>
+    </section>
+
+    <!-- 5. POC TESTING -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">POC Testing</h2>
+      <p class="text-muted leading-relaxed mb-6">
+        I led POC testing across the regression scenarios that mattered most for adoption, validating that the system held up under real usage patterns before recommending it move beyond proof of concept.
+      </p>
+      <ul class="mt-2">
+        <li>Test case migration fidelity from Excel into the repository</li>
+        <li>Execution-status transitions across a full test cycle</li>
+        <li>Defect linkage and traceability end to end</li>
+        <li>Approval workflows and version-lifecycle controls</li>
+        <li>Test-cycle tracking against planned regression scope</li>
+        <li>Report logic for planned versus executed tests, pass/fail outcomes, and automated versus manual coverage</li>
+      </ul>
+    </section>
+
+    <!-- 6. ROADMAP -->
+    <section id="roadmap" class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Proposed Roadmap</h2>
+      <p class="text-muted leading-relaxed mb-6">
+        Beyond the POC scope, I proposed and presented a set of enhancements to stakeholders, aimed at turning the repository from a system of record into an active decision-making tool.
+      </p>
+      <ul class="mt-2">
+        <li>Dynamic executive dashboards summarizing release-readiness at a glance</li>
+        <li>Module-level drilldowns for owners who need to act on their own coverage</li>
+        <li>Automation-coverage reporting to track the automated-versus-manual mix over time</li>
+        <li>"Latest outcome" reporting logic, so a test case's most recent result is always unambiguous</li>
+        <li>Improved traceability between test cases, executions, and defects across releases</li>
+      </ul>
+    </section>
+
+    <!-- 7. MY ROLE -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">My Role</h2>
+      <ul class="mt-2">
+        <li>Independently conceived and proposed the POC, no one had requested this system, I identified the risk and built the case for it</li>
+        <li>Designed the end-to-end solution architecture and operating process</li>
+        <li>Collaborated with developers and QA to validate feasibility and refine requirements</li>
+        <li>Led POC testing across all key regression scenarios</li>
+        <li>Proposed and presented the enhancement roadmap to stakeholders</li>
+      </ul>
+    </section>
+
+    <!-- 8. OUTCOME -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Outcome</h2>
+      <p class="text-muted leading-relaxed">
+        The POC validated that a ServiceNow-based repository could replace Excel-driven regression tracking without losing execution history, and established a scalable approach for release and upgrade regression testing going forward. The proposed dashboard and traceability enhancements gave stakeholders a concrete view of where the system could go beyond the proof of concept.
+      </p>
+    </section>
+
+    <!-- 9. LEARNINGS -->
+    <section class="reveal role-card mt-16">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight mb-6">Key Learnings</h2>
+      <ul class="mt-2 space-y-3">
+        <li>The most valuable problems to solve are often the ones nobody has formally flagged, they show up as friction people have stopped noticing.</li>
+        <li>A migration workflow is as much a part of the solution architecture as the target data model, a design that can't absorb existing history won't get adopted.</li>
+        <li>Validating workflows directly with the people who'd use them daily, developers and QA, surfaced edge cases no requirements document would have caught.</li>
+        <li>A POC earns its next phase by being tested against real scenarios, not just demoed.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<!-- NEXT -->
+<section class="mt-24 md:mt-32 px-6 md:px-10 py-16 md:py-24 bg-inksoft border-t border-white/10">
+  <div class="max-w-container mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div>
+      <p class="text-sm text-muted">Next</p>
+      <h2 class="font-display font-bold text-3xl md:text-4xl tracking-tight mt-2">AI-native product work</h2>
+    </div>
+    <a href="ai-habit-tracker.html" data-magnetic class="btn btn-primary">
+      View case study
+      <span class="btn-icon">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="px-6 md:px-10 py-10">
+  <div class="max-w-container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <a href="../index.html" class="font-display font-bold">Sahana G S</a>
+    <div class="flex items-center gap-8 text-sm text-muted">
+      <a href="../index.html#contact" class="hover:text-paper transition-colors">Contact</a>
+      <a href="https://www.linkedin.com/in/sahana-gs-1a043616a/" target="_blank" rel="noopener" class="hover:text-paper transition-colors">LinkedIn</a>
+    </div>
+    <p class="text-sm text-muted">&copy; <span id="year"></span> Sahana G S.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
